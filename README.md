@@ -7,8 +7,8 @@ firmware images are identical to that build, apart from new signatures on `boot`
 
 | File | Size | Use |
 |---|---|---|
-| [`RR17-waffle-personal-v2-update-from-20261221.zip`](download/RR17-waffle-personal-v2-update-from-20261221.zip) | 20 MB | The update. **Only installs on the official RR 21 December 2026 waffle build.** |
-| [`RR17-waffle-personal-fix-v1-to-v2.zip`](download/RR17-waffle-personal-fix-v1-to-v2.zip) | 2 MB | Only for phones already running version 1 of this build. |
+| [`RR17-waffle-personal-v3-update-from-20261221.zip`](download/RR17-waffle-personal-v3-update-from-20261221.zip) | 21 MB | The update. **Only installs on the official RR 21 December 2026 waffle build.** |
+| [`RR17-waffle-personal-v2-to-v3.zip`](download/RR17-waffle-personal-v2-to-v3.zip) | 3 MB | Only for phones already running version 2 of this build. |
 | [`recovery-personal.zip`](download/recovery-personal.zip) | 17 MB | Contains `recovery.img`, which trusts this build's signature. Unzip it first. |
 | [`SHA256SUMS.txt`](download/SHA256SUMS.txt) | | Checksums |
 
@@ -16,12 +16,12 @@ The update holds only the differences from the official build, which is why it i
 other build, install the official 21 December build first. If the installed system was modified, the update stops
 without changing anything.
 
-**Tested:** the owner of this repository reports that version 2 works on their OnePlus 12, including the lock screen page
-that crashed in version 1. It has only been tried on that one phone, so back up first and keep the official
-21 December files ready.
+**Tested:** version 2 works on the owner's OnePlus 12. Version 3 has been checked on a computer but not yet on a phone.
+Back up first and keep the official 21 December files ready.
 
 ## Versions
 
+- **Version 3:** adds the 4G+ icon, and separate switches for vibration on fingerprint success and error.
 - **Version 2:** fixes Settings crashing when you open Remixer > Lock screen. That page is now always in English.
 - **Version 1:** first build. Removed, because of that crash.
 
@@ -30,19 +30,18 @@ that crashed in version 1. It has only been tried on that one phone, so back up 
 | Change | Where to find it |
 |---|---|
 | All AOSP preferred network types | Settings > Network & internet > SIMs > your SIM > Preferred network type |
-| 4G icon instead of LTE | Status bar (on by default for all carriers) |
-| Fingerprint vibration option | Settings > Remixer > Lock screen > Fingerprint > "Vibrate on fingerprint unlock" (choose No to turn it off) |
+| 4G and 4G+ icons instead of LTE and LTE+ | Status bar (on by default for all carriers) |
+| Separate fingerprint vibration switches | Settings > Remixer > Lock screen > Fingerprint > "Vibrate on fingerprint success" and "Vibrate on fingerprint error" |
 | Basic Call Recorder 3.12 | App drawer > BCR. Turn it on there and choose a folder. |
 | VoLTE, VoWiFi and VoNR options shown for every carrier | SIM settings. Your carrier must still support them. |
 | ZRAM 8 GB with lz4 (was 6 GB with lzo-rle) | Automatic |
 
 Good to know:
 
-- With most carriers the icon stays at 4G and does not change to 4G+, because Android hides the plus by default.
+- 4G+ appears when the phone combines LTE bands with more than 20 MHz in total. It can switch back and forth.
 - The network list includes modes your SIM or region cannot use. If you lose signal, pick **NR/LTE/GSM/WCDMA** or **Global**.
   "LTE" only and "NR only" can stop normal calls, including emergency calls, from working.
-- "No" for fingerprint vibration also silences failed scans, face unlock that opens the lock screen directly,
-  and app fingerprint prompts. Fingerprint enrollment still vibrates.
+- The two switches also apply to face unlock and to fingerprint prompts inside apps. Fingerprint enrollment still vibrates.
 - Recording calls without consent is illegal in some places. Do not run BCR and the dialer's own recorder together.
 
 ## Before you flash
@@ -64,7 +63,7 @@ fastboot reboot recovery
 In recovery choose **Apply update > Apply from ADB**, then on the computer:
 
 ```
-adb sideload RR17-waffle-personal-v2-update-from-20261221.zip
+adb sideload RR17-waffle-personal-v3-update-from-20261221.zip
 ```
 
 Then **Reboot system now**. The first boot is slower, because Android recompiles the system interface.
@@ -72,12 +71,12 @@ If it has not started after 15 minutes, use "If it does not boot".
 
 From another ROM or stock, first do a clean install of the official 21 December build, then follow the steps above.
 
-## Update from version 1
+## Update from version 2
 
-Keep your data and sideload only the small fix from recovery (**Apply update > Apply from ADB**):
+Keep your data and sideload only the small update from recovery (**Apply update > Apply from ADB**):
 
 ```
-adb sideload RR17-waffle-personal-fix-v1-to-v2.zip
+adb sideload RR17-waffle-personal-v2-to-v3.zip
 ```
 
 ## If it does not boot
