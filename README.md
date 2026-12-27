@@ -15,8 +15,8 @@ The update holds only the differences from the official build, which is why it i
 other build, install the official 21 December build first. If the installed system was modified, the update stops
 without changing anything.
 
-**Not yet tested on a phone.** Every image was checked on a computer, but this build has not been booted.
-Back up first and keep the official 21 December files ready.
+**Tested:** the owner of this repository reports that it boots and works on their OnePlus 12. It has only been tried
+on that one phone, so back up first and keep the official 21 December files ready.
 
 ## What changed
 
@@ -24,7 +24,7 @@ Back up first and keep the official 21 December files ready.
 |---|---|
 | All AOSP preferred network types | Settings > Network & internet > SIMs > your SIM > Preferred network type |
 | 4G icon instead of LTE | Status bar (on by default for all carriers) |
-| Fingerprint vibration option | Remixer > Lock screen > Fingerprint > "Vibrate on fingerprint unlock" |
+| Fingerprint vibration option | Settings > Remixer > Lock screen > Fingerprint > "Vibrate on fingerprint unlock" (choose No to turn it off) |
 | Basic Call Recorder 3.12 | App drawer > BCR. Turn it on there and choose a folder. |
 | VoLTE, VoWiFi and VoNR options shown for every carrier | SIM settings. Your carrier must still support them. |
 | ZRAM 8 GB with lz4 (was 6 GB with lzo-rle) | Automatic |
