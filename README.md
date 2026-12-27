@@ -7,7 +7,8 @@ firmware images are identical to that build, apart from new signatures on `boot`
 
 | File | Size | Use |
 |---|---|---|
-| [`RR17-waffle-personal-update-from-20261221.zip`](download/RR17-waffle-personal-update-from-20261221.zip) | 20 MB | The update. **Only installs on the official RR 21 December 2026 waffle build.** |
+| [`RR17-waffle-personal-v2-update-from-20261221.zip`](download/RR17-waffle-personal-v2-update-from-20261221.zip) | 20 MB | The update. **Only installs on the official RR 21 December 2026 waffle build.** |
+| [`RR17-waffle-personal-fix-v1-to-v2.zip`](download/RR17-waffle-personal-fix-v1-to-v2.zip) | 2 MB | Only for phones already running version 1 of this build. |
 | [`recovery-personal.zip`](download/recovery-personal.zip) | 17 MB | Contains `recovery.img`, which trusts this build's signature. Unzip it first. |
 | [`SHA256SUMS.txt`](download/SHA256SUMS.txt) | | Checksums |
 
@@ -15,8 +16,13 @@ The update holds only the differences from the official build, which is why it i
 other build, install the official 21 December build first. If the installed system was modified, the update stops
 without changing anything.
 
-**Tested:** the owner of this repository reports that it boots and works on their OnePlus 12. It has only been tried
-on that one phone, so back up first and keep the official 21 December files ready.
+**Tested:** version 1 boots and works on the owner's OnePlus 12, apart from the crash below. Version 2 has been checked
+on a computer but not yet on a phone. Back up first and keep the official 21 December files ready.
+
+## Versions
+
+- **Version 2:** fixes Settings crashing when you open Remixer > Lock screen. That page is now always in English.
+- **Version 1:** first build. Removed, because of that crash.
 
 ## What changed
 
@@ -56,13 +62,21 @@ fastboot reboot recovery
 In recovery choose **Apply update > Apply from ADB**, then on the computer:
 
 ```
-adb sideload RR17-waffle-personal-update-from-20261221.zip
+adb sideload RR17-waffle-personal-v2-update-from-20261221.zip
 ```
 
 Then **Reboot system now**. The first boot is slower, because Android recompiles the system interface.
 If it has not started after 15 minutes, use "If it does not boot".
 
 From another ROM or stock, first do a clean install of the official 21 December build, then follow the steps above.
+
+## Update from version 1
+
+Keep your data and sideload only the small fix from recovery (**Apply update > Apply from ADB**):
+
+```
+adb sideload RR17-waffle-personal-fix-v1-to-v2.zip
+```
 
 ## If it does not boot
 
