@@ -16,8 +16,9 @@ The update holds only the differences from the official build, which is why it i
 other build, install the official 21 December build first. If the installed system was modified, the update stops
 without changing anything.
 
-**Tested:** version 1 boots and works on the owner's OnePlus 12, apart from the crash below. Version 2 has been checked
-on a computer but not yet on a phone. Back up first and keep the official 21 December files ready.
+**Tested:** the owner of this repository reports that version 2 works on their OnePlus 12, including the lock screen page
+that crashed in version 1. It has only been tried on that one phone, so back up first and keep the official
+21 December files ready.
 
 ## Versions
 
@@ -37,6 +38,7 @@ on a computer but not yet on a phone. Back up first and keep the official 21 Dec
 
 Good to know:
 
+- With most carriers the icon stays at 4G and does not change to 4G+, because Android hides the plus by default.
 - The network list includes modes your SIM or region cannot use. If you lose signal, pick **NR/LTE/GSM/WCDMA** or **Global**.
   "LTE" only and "NR only" can stop normal calls, including emergency calls, from working.
 - "No" for fingerprint vibration also silences failed scans, face unlock that opens the lock screen directly,
