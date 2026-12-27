@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.waffle.overlay.settings.lockscreen">
+    <application android:hasCode="false" android:label="Waffle lock screen options"/>
+    <overlay android:targetPackage="com.android.settings" android:isStatic="true" android:priority="50"/>
+</manifest>

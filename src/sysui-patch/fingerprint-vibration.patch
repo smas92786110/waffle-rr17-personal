@@ -1,0 +1,59 @@
+--- a/BiometricViewBinder$bind$2$9$1.smali
++++ b/BiometricViewBinder$bind$2$9$1.smali
+@@ -44,6 +44,18 @@
+ 
+     if-eqz p2, :cond_1c
+ 
++    const-string p2, "persist.sys.fingerprint_vibration"
++
++    const/4 v0, 0x1
++
++    invoke-static {p2, v0}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result p2
++
++    const/4 v0, 0x0
++
++    if-eqz p2, :goto_20
++
+     iget-object p2, p0, Lcom/android/systemui/biometrics/ui/binder/BiometricViewBinder$bind$2$9$1;->$iconView:Ljava/lang/Object;
+ 
+     check-cast p2, Lcom/google/android/msdl/domain/MSDLPlayer;
+--- a/KeyguardRootViewBinder$bind$2$1$1$1.smali
++++ b/KeyguardRootViewBinder$bind$2$1$1$1.smali
+@@ -20,6 +20,16 @@
+ 
+     check-cast p1, Lkotlin/Unit;
+ 
++    const-string p1, "persist.sys.fingerprint_vibration"
++
++    const/4 p2, 0x1
++
++    invoke-static {p1, p2}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result p1
++
++    if-eqz p1, :goto_37
++
+     iget-object p1, p0, Lcom/android/systemui/keyguard/ui/binder/KeyguardRootViewBinder$bind$2$1$1$1;->$view:Landroid/view/ViewGroup;
+ 
+     invoke-virtual {p1}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
+--- a/KeyguardRootViewBinder$bind$2$1$2$1.smali
++++ b/KeyguardRootViewBinder$bind$2$1$2$1.smali
+@@ -49,6 +49,16 @@
+     :pswitch_13
+     check-cast p1, Lkotlin/Unit;
+ 
++    const-string p1, "persist.sys.fingerprint_vibration"
++
++    const/4 p2, 0x1
++
++    invoke-static {p1, p2}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result p1
++
++    if-eqz p1, :cond_22
++
+     iget-object p0, p0, Lcom/android/systemui/keyguard/ui/binder/KeyguardRootViewBinder$bind$2$1$2$1;->$msdlPlayer:Ljava/lang/Object;
+ 
+     check-cast p0, Lcom/google/android/msdl/domain/MSDLPlayer;

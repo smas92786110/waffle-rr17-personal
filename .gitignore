@@ -1,0 +1,6 @@
+keys/
+*.pk8
+*.pem
+*.img
+*.zip
+*.zip.*

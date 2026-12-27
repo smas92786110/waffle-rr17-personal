@@ -1,0 +1,6 @@
+# ZRAM: 8 GB with lz4 instead of the vendor default (6 GB, lzo-rle).
+# Runs once the zram module is loaded and before the vendor post-boot script,
+# which then only does mkswap/swapon: its own size write is refused (EBUSY).
+on property:init.svc.gki.modprobe=stopped
+    write /sys/block/zram0/comp_algorithm lz4
+    write /sys/block/zram0/disksize 8589934592
