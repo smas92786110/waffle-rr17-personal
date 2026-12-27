@@ -3,7 +3,17 @@
 Based on the official `ResurrectedRemix-20261221-OFFICIAL-waffle` build. Kernel, vendor, odm, modem and all
 firmware images are identical to that build, apart from new signatures on `boot` and `dtbo`.
 
-**The ROM files are not hosted in this repository yet.** It holds this guide and the source of the changes.
+## Files
+
+| File | Size | Use |
+|---|---|---|
+| [`RR17-waffle-personal-update-from-20261221.zip`](download/RR17-waffle-personal-update-from-20261221.zip) | 20 MB | The update. **Only installs on the official RR 21 December 2026 waffle build.** |
+| [`recovery-personal.zip`](download/recovery-personal.zip) | 17 MB | Contains `recovery.img`, which trusts this build's signature. Unzip it first. |
+| [`SHA256SUMS.txt`](download/SHA256SUMS.txt) | | Checksums |
+
+The update holds only the differences from the official build, which is why it is small. If your phone is on any
+other build, install the official 21 December build first. If the installed system was modified, the update stops
+without changing anything.
 
 **Not yet tested on a phone.** Every image was checked on a computer, but this build has not been booted.
 Back up first and keep the official 21 December files ready.
@@ -30,30 +40,10 @@ Good to know:
 ## Before you flash
 
 1. Bootloader must already be **unlocked**.
-2. Copy your photos and files to a computer. Updating without a wipe is expected to work from the
+2. Unzip `recovery-personal.zip`, and copy your photos and files to a computer. Updating without a wipe is expected to work from the
    official 21 December build, but it is not guaranteed, because this build uses different signing keys.
 3. Download the official 21 December files, so you can go back.
-4. Join the ROM parts and check the files, as shown next.
-
-## Join the parts
-
-The ROM zip is split into 16 parts, `.part-00` to `.part-15`. Put all 16 in one empty folder with `SHA256SUMS.txt`.
-
-Linux or macOS:
-
-```
-cat ResurrectedRemix-20261221-waffle-personal.zip.part-* > ResurrectedRemix-20261221-waffle-personal.zip
-sha256sum -c --ignore-missing SHA256SUMS.txt      # macOS: shasum -a 256 -c --ignore-missing SHA256SUMS.txt
-```
-
-Windows (Command Prompt):
-
-```
-copy /b ResurrectedRemix-20261221-waffle-personal.zip.part-* ResurrectedRemix-20261221-waffle-personal.zip
-certutil -hashfile ResurrectedRemix-20261221-waffle-personal.zip SHA256
-```
-
-Compare the Windows result with the line for the zip in `SHA256SUMS.txt`. Do not flash if it differs.
+4. Check the files: `sha256sum -c SHA256SUMS.txt` (Windows: `certutil -hashfile FILE SHA256` and compare).
 
 ## Install (from the official RR 21 December build, keeping data)
 
@@ -66,13 +56,13 @@ fastboot reboot recovery
 In recovery choose **Apply update > Apply from ADB**, then on the computer:
 
 ```
-adb sideload ResurrectedRemix-20261221-waffle-personal.zip
+adb sideload RR17-waffle-personal-update-from-20261221.zip
 ```
 
 Then **Reboot system now**. The first boot is slower, because Android recompiles the system interface.
 If it has not started after 15 minutes, use "If it does not boot".
 
-From another ROM or stock, do the same but choose **Factory reset > Format data** before the sideload. This erases everything.
+From another ROM or stock, first do a clean install of the official 21 December build, then follow the steps above.
 
 ## If it does not boot
 
