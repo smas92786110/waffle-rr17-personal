@@ -3,6 +3,8 @@
 Based on the official `ResurrectedRemix-20261221-OFFICIAL-waffle` build. Kernel, vendor, odm, modem and all
 firmware images are identical to that build, apart from new signatures on `boot` and `dtbo`.
 
+**The ROM files are not hosted in this repository yet.** It holds this guide and the source of the changes.
+
 **Not yet tested on a phone.** Every image was checked on a computer, but this build has not been booted.
 Back up first and keep the official 21 December files ready.
 
@@ -35,7 +37,7 @@ Good to know:
 
 ## Join the parts
 
-GitHub limits file size, so the ROM zip is split into three parts. Download all three into one folder.
+The ROM zip is split into ten parts, `.part-00` to `.part-09`. Put all ten in one empty folder with `SHA256SUMS.txt`.
 
 Linux or macOS:
 
@@ -47,7 +49,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt      # macOS: shasum -a 256 -c --ig
 Windows (Command Prompt):
 
 ```
-copy /b ResurrectedRemix-20261221-waffle-personal.zip.part-aa + ResurrectedRemix-20261221-waffle-personal.zip.part-ab + ResurrectedRemix-20261221-waffle-personal.zip.part-ac ResurrectedRemix-20261221-waffle-personal.zip
+copy /b ResurrectedRemix-20261221-waffle-personal.zip.part-* ResurrectedRemix-20261221-waffle-personal.zip
 certutil -hashfile ResurrectedRemix-20261221-waffle-personal.zip SHA256
 ```
 
