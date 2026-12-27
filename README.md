@@ -41,7 +41,7 @@ Linux or macOS:
 
 ```
 cat ResurrectedRemix-20261221-waffle-personal.zip.part-* > ResurrectedRemix-20261221-waffle-personal.zip
-sha256sum -c SHA256SUMS.txt      # macOS: shasum -a 256 -c SHA256SUMS.txt
+sha256sum -c --ignore-missing SHA256SUMS.txt      # macOS: shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 ```
 
 Windows (Command Prompt):
