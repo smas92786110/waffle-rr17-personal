@@ -90,14 +90,15 @@
             android:key="remixer_quick_launch"
             android:title="@string/quick_launch_main" />
 
-        <com.resurrection.settings.preferences.SystemPropertyListPreference
-            android:key="persist.sys.fingerprint_vibration"
-            android:title="Vibrate on fingerprint unlock"
-            android:dialogTitle="Vibrate on fingerprint unlock"
-            android:entries="@array/wifi_hidden_entries"
-            android:entryValues="@array/now_bar_two_values"
-            android:defaultValue="1"
-            android:summary="%s" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="fingerprint_success_vib"
+            android:title="Vibrate on fingerprint success"
+            android:defaultValue="true" />
+
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="fingerprint_error_vib"
+            android:title="Vibrate on fingerprint error"
+            android:defaultValue="true" />
     </PreferenceCategory>
 
     <PreferenceCategory

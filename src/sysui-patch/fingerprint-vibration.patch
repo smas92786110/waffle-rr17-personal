@@ -1,35 +1,27 @@
 --- a/BiometricViewBinder$bind$2$9$1.smali
 +++ b/BiometricViewBinder$bind$2$9$1.smali
-@@ -44,6 +44,18 @@
+@@ -54,6 +54,12 @@
  
-     if-eqz p2, :cond_1c
+     iget-object p1, p1, Lcom/android/systemui/biometrics/ui/viewmodel/PromptViewModel$HapticsToPlay$MSDL;->properties:Lcom/google/android/msdl/domain/InteractionProperties;
  
-+    const-string p2, "persist.sys.fingerprint_vibration"
++    invoke-static {v0}, Lcom/waffle/FpHaptics;->allow(Lcom/google/android/msdl/data/model/MSDLToken;)Z
 +
-+    const/4 v0, 0x1
++    move-result v2
 +
-+    invoke-static {p2, v0}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++    if-eqz v2, :goto_20
 +
-+    move-result p2
-+
-+    const/4 v0, 0x0
-+
-+    if-eqz p2, :goto_20
-+
-     iget-object p2, p0, Lcom/android/systemui/biometrics/ui/binder/BiometricViewBinder$bind$2$9$1;->$iconView:Ljava/lang/Object;
+     invoke-interface {p2, v0, p1}, Lcom/google/android/msdl/domain/MSDLPlayer;->playToken(Lcom/google/android/msdl/data/model/MSDLToken;Lcom/google/android/msdl/domain/InteractionProperties;)V
  
-     check-cast p2, Lcom/google/android/msdl/domain/MSDLPlayer;
+     goto :goto_20
 --- a/KeyguardRootViewBinder$bind$2$1$1$1.smali
 +++ b/KeyguardRootViewBinder$bind$2$1$1$1.smali
-@@ -20,6 +20,16 @@
+@@ -20,6 +20,14 @@
  
      check-cast p1, Lkotlin/Unit;
  
-+    const-string p1, "persist.sys.fingerprint_vibration"
++    sget-object p1, Lcom/google/android/msdl/data/model/MSDLToken;->UNLOCK:Lcom/google/android/msdl/data/model/MSDLToken;
 +
-+    const/4 p2, 0x1
-+
-+    invoke-static {p1, p2}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {p1}, Lcom/waffle/FpHaptics;->allow(Lcom/google/android/msdl/data/model/MSDLToken;)Z
 +
 +    move-result p1
 +
@@ -40,15 +32,13 @@
      invoke-virtual {p1}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
 --- a/KeyguardRootViewBinder$bind$2$1$2$1.smali
 +++ b/KeyguardRootViewBinder$bind$2$1$2$1.smali
-@@ -49,6 +49,16 @@
+@@ -49,6 +49,14 @@
      :pswitch_13
      check-cast p1, Lkotlin/Unit;
  
-+    const-string p1, "persist.sys.fingerprint_vibration"
++    sget-object p1, Lcom/google/android/msdl/data/model/MSDLToken;->FAILURE:Lcom/google/android/msdl/data/model/MSDLToken;
 +
-+    const/4 p2, 0x1
-+
-+    invoke-static {p1, p2}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {p1}, Lcom/waffle/FpHaptics;->allow(Lcom/google/android/msdl/data/model/MSDLToken;)Z
 +
 +    move-result p1
 +

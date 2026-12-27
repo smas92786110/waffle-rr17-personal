@@ -44,10 +44,6 @@
     <string name="screen_on_time_summary">"Show screen-on time since the last full charge on the lock screen while charging and on the Battery Saver tile"</string>
     <string name="screen_on_time_title">"Screen-on time"</string>
     <string name="unlock_to_home_title">"After unlocking"</string>
-    <string-array name="now_bar_two_values">
-        <item>"0"</item>
-        <item>"1"</item>
-    </string-array>
     <string-array name="unlock_to_home_entries">
         <item>"Return to the last app"</item>
         <item>"Go home after a PIN, pattern or password"</item>
@@ -57,9 +53,5 @@
         <item>"0"</item>
         <item>"1"</item>
         <item>"2"</item>
-    </string-array>
-    <string-array name="wifi_hidden_entries">
-        <item>"No"</item>
-        <item>"Yes"</item>
     </string-array>
 </resources>

@@ -1,0 +1,4 @@
+# Version 2 stored this as a user setting. Success and error now have their own switches,
+# so keep the framework's combined vibration off.
+on property:persist.sys.fingerprint_vibration=1
+    setprop persist.sys.fingerprint_vibration 0
