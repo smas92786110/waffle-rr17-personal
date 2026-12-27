@@ -37,7 +37,7 @@ Good to know:
 
 ## Join the parts
 
-The ROM zip is split into ten parts, `.part-00` to `.part-09`. Put all ten in one empty folder with `SHA256SUMS.txt`.
+The ROM zip is split into 16 parts, `.part-00` to `.part-15`. Put all 16 in one empty folder with `SHA256SUMS.txt`.
 
 Linux or macOS:
 
