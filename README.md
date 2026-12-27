@@ -16,8 +16,8 @@ The update holds only the differences from the official build, which is why it i
 other build, install the official 21 December build first. If the installed system was modified, the update stops
 without changing anything.
 
-**Tested:** version 2 works on the owner's OnePlus 12. Version 3 has been checked on a computer but not yet on a phone.
-Back up first and keep the official 21 December files ready.
+**Tested:** the owner of this repository reports that version 3 works on their OnePlus 12. It has only been tried on
+that one phone, so back up first and keep the official 21 December files ready.
 
 ## Versions
 
