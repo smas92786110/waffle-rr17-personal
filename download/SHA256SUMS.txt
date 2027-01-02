@@ -1,3 +1,2 @@
-5092ce663ba771c3bf8e9a2dfa226003eed7ee769e67de8a5fb5290754847228  RR17-waffle-personal-v2-to-v3.zip
-12c5169c7488d6a6e7490b978a926da23f47783d0665415daf79b8b8dda00959  RR17-waffle-personal-v3-update-from-20261221.zip
-ebfef157b302b426da2cf982635a5b96ea080e928dafc663f00aa27450b10172  recovery-personal.zip
+9bd9b8b7cacf9c589bb9662015d68f196fc7daf779d55470b17f7fd055c749bb  RR17-waffle-personal-v4-update-from-20270101.zip
+2221d61766ede856ef54b785b744392c6ccc6eca73bfb8deba5fbd2bae59be0c  recovery-personal.zip

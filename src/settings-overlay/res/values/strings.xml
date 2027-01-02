@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Same names and values as Settings. References inside an overlay only resolve to the
-     overlay's own resources, so every item the screen uses must be defined here. -->
+<!-- References inside an overlay only resolve to its own resources, so every item the screen
+     uses is defined here, with the names and values of the target app. -->
 <resources>
+    <string-array name="unlock_to_home_entries">
+        <item>"Return to the last app"</item>
+        <item>"Go home after a PIN, pattern or password"</item>
+        <item>"Always go home"</item>
+    </string-array>
+    <string-array name="unlock_to_home_values">
+        <item>"0"</item>
+        <item>"1"</item>
+        <item>"2"</item>
+    </string-array>
     <string name="aod_title">"Always-on display"</string>
     <string name="charging_animation_summary">"Plays once when you plug in"</string>
     <string name="charging_animation_title">"Charging animation"</string>
@@ -15,15 +25,20 @@
     <string name="lock_category_clock">"Clock"</string>
     <string name="lock_category_fingerprint">"Fingerprint"</string>
     <string name="lock_category_media">"Media"</string>
+    <string name="lock_category_security">"Security"</string>
     <string name="lock_category_shortcuts">"Shortcuts"</string>
     <string name="lock_category_unlock">"Unlocking"</string>
     <string name="lockscreen_battery_info_summary">"Show current, watts, voltage and battery temperature while charging"</string>
     <string name="lockscreen_battery_info_title">"Charging info"</string>
+    <string name="lockscreen_qs_disabled_summary">"Quick settings stay closed while the phone is locked. Notifications can still be pulled down and expanded"</string>
+    <string name="lockscreen_qs_disabled_title">"Lock quick settings"</string>
     <string name="lockscreen_quick_affordances_title">"Shortcuts"</string>
     <string name="lockscreen_shortcut_swipe_summary">"Drag a lock screen shortcut up to use it"</string>
     <string name="lockscreen_shortcut_swipe_title">"Swipe up on shortcuts"</string>
     <string name="lockscreen_tap_ambient_summary">"A tap while the screen is off shows the ambient display instead of waking the phone"</string>
     <string name="lockscreen_tap_ambient_title">"Tap to show ambient"</string>
+    <string name="lockscreen_widgets_summary">"Info, sliders, toggles and apps on the lock screen"</string>
+    <string name="lockscreen_widgets_title">"Lockscreen widgets"</string>
     <string name="nightstand_summary">"A dim bedside clock on the always-on display while charging at night"</string>
     <string name="nightstand_title">"Nightstand"</string>
     <string name="now_bar_summary">"Live activities at the bottom of the lock screen"</string>
@@ -31,6 +46,10 @@
     <string name="now_playing_title">"Now Playing"</string>
     <string name="pocket_mode_summary">"While the proximity sensor is covered, the screen doesn\'t wake up and ignores touches"</string>
     <string name="pocket_mode_title">"Pocket mode"</string>
+    <string name="power_menu_require_unlock_summary">"The power menu asks for your PIN, pattern or fingerprint while the phone is locked. Holding the power key still forces a restart"</string>
+    <string name="power_menu_require_unlock_title">"Unlock for the power menu"</string>
+    <string name="qs_tiles_require_unlock_summary">"The tiles picked below ask for your PIN, pattern or fingerprint while the phone is locked"</string>
+    <string name="qs_tiles_require_unlock_title">"Unlock for sensitive tiles"</string>
     <string name="quick_launch_main">"Fingerprint quick launch"</string>
     <string name="remixer_clock_faces">"Clock faces"</string>
     <string name="remixer_lock_media_style">"Media player style"</string>
@@ -43,15 +62,6 @@
     <string name="remixer_weather_page_summary">"Lock screen weather and what it shows"</string>
     <string name="screen_on_time_summary">"Show screen-on time since the last full charge on the lock screen while charging and on the Battery Saver tile"</string>
     <string name="screen_on_time_title">"Screen-on time"</string>
+    <string name="sensitive_tiles_title">"Sensitive tiles"</string>
     <string name="unlock_to_home_title">"After unlocking"</string>
-    <string-array name="unlock_to_home_entries">
-        <item>"Return to the last app"</item>
-        <item>"Go home after a PIN, pattern or password"</item>
-        <item>"Always go home"</item>
-    </string-array>
-    <string-array name="unlock_to_home_values">
-        <item>"0"</item>
-        <item>"1"</item>
-        <item>"2"</item>
-    </string-array>
 </resources>
